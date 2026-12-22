@@ -2,7 +2,8 @@
 var SETA_SRC="seta.png",BASE_SRC="logo-mark-sem-seta.png";
 var MW=526,AW=526,AH=414,TX=525,TY=1,AX=0,TH=-0.9025;
 var logo=document.querySelector(".orb img");if(!logo)return;
-var spr=new Image(),base=new Image(),ok=0;
+var spr=new Image(),base=new Image(),ok=0,NF=12,FS=.7,FX=(274+TX)*FS,FY=TY*FS,fr=[],i0;
+for(i0=0;i0<NF;i0++){var fi=new Image();fi.src="seta-"+(i0<10?"0":"")+i0+".png";fr.push(fi)}
 function ready(){
 if(++ok<2)return;
 logo.src=BASE_SRC;
@@ -62,13 +63,14 @@ var t=cl((yh-ly)/260,0,1);t=t*t*(3-2*t);
 var ang=TH+wrap(hang-TH)*t,k=kL+(kT-kL)*t,hx=X(yh),hy=yh-sy,rot=ang-TH;
 cx.globalAlpha=G;
 cx.save();cx.translate(hx,hy);cx.rotate(rot);cx.scale(k,k);
-cx.shadowColor="rgba(20,168,255,.6)";cx.shadowBlur=16*t;
-cx.drawImage(spr,-TX,-TY);
+
+var fi=Math.round((NF-1)*cl((yh-ly)/900,0,1)*(.4+.6*cl(Math.abs(tgt-cur)/70,0,1))),im=fr[fi];
+if(im&&im.complete&&im.naturalWidth){cx.scale(1/FS,1/FS);cx.drawImage(im,-FX,-FY)}else cx.drawImage(spr,-TX,-TY);
 cx.restore();
 cx.globalAlpha=1;cx.shadowBlur=0;
 var c=Math.cos(rot),s=Math.sin(rot),cs=[[-TX,-TY],[AW-TX,-TY],[AW-TX,AH-TY],[-TX,AH-TY]],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,i,px,py;
 for(i=0;i<4;i++){px=hx+k*(cs[i][0]*c-cs[i][1]*s);py=hy+k*(cs[i][0]*s+cs[i][1]*c);x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
-x0-=30;x1+=30;y0-=30;y1+=30;
+x0-=30;x1+=30;y0-=30;y1+=30+260*k;
 cx.globalCompositeOperation="destination-out";
 cx.fillStyle="rgba(0,0,0,"+(1-MINA)+")";cx.shadowColor="rgba(0,0,0,.6)";cx.shadowBlur=8;
 for(i=0;i<rects.length;i++){
