@@ -3,7 +3,7 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:normal}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--white);font:400 1.05rem/1.6 var(--body)}
+body{overflow-x:clip;margin:0;background:var(--ink);color:var(--white);font:400 1.05rem/1.6 var(--body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -69,13 +69,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rg
 .row p{color:var(--mute);max-width:46ch;margin:18px 0 22px}
 .row a.more{color:var(--blue);font-weight:700;text-decoration:none}
 .row a.more:hover{text-decoration:underline}
-.card{border-radius:26px;padding:34px;background:var(--grad);min-height:340px;display:grid;place-items:center}
+.card{border-radius:26px;padding:34px;background:var(--grad);min-height:340px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
 .panel{width:100%;background:var(--ink);color:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(2,3,10,.35)}
 .panel .t{font:600 .9rem var(--display);color:#C9D1E6;margin-bottom:16px}
 .bars{display:grid;gap:12px}
 .bars div{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;font-size:.85rem;color:#C9D1E6}
 .bars i{display:block;height:14px;border-radius:7px;background:var(--grad)}
-.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .posts div{aspect-ratio:4/5;border-radius:12px;padding:12px;display:flex;align-items:flex-end;font:600 .85rem var(--display);background:#0E1428;border:1px solid var(--line)}
 .posts div:nth-child(1){background:var(--grad)}
 .posts div:nth-child(3){background:#fff;color:var(--ink)}
@@ -92,7 +92,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 footer img{width:150px}
 
 @media (max-width:900px){
-.hero .wrap,.row,.how .wrap{grid-template-columns:1fr}
+.hero .wrap,.row,.how .wrap{grid-template-columns:minmax(0,1fr)}.row>*{min-width:0}
 .hero{padding-top:56px;padding-bottom:70vw}.orb{width:120vw;right:-30vw;top:auto;bottom:-16vw;transform:none}
 .how{padding:72px 0}.how .wrap{gap:40px}
 .nav ul{display:none}
