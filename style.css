@@ -1,3 +1,4 @@
+:root{--blue:#0A4BFF;--ink:#02030A;--text:#0B1020;--g1:#0A14FF;--g2:#14A8FF;--white:#FFFFFF;--mute:#5B6478;--line:rgba(255,255,255,.14);
 --grad:linear-gradient(135deg,var(--g1),var(--g2));
 --display:"Sora","Helvetica Neue",Arial,sans-serif;--body:"DM Sans","Helvetica Neue",Arial,sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:normal}
