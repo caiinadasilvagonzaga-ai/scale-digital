@@ -102,3 +102,13 @@ footer img{width:150px}
 .row{gap:32px}.row:nth-of-type(even) .copy{order:0}
 }
 @media (max-width:480px){.posts div{padding:9px;font-size:.7rem}}
+
+.tools .wrap{gap:16px 18px}
+.tools .tl{font-family:var(--body);font-size:.9rem;margin-right:10px}
+.tools .tool{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;width:168px;height:84px;border:1px solid var(--line);border-radius:18px;background:rgba(14,20,40,.55);color:#fff;font-family:var(--display);font-weight:600;font-size:1.02rem;letter-spacing:-.01em;text-shadow:0 1px 10px rgba(2,3,10,.95),0 0 3px rgba(2,3,10,.9)}
+.tools .tool::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);background:center/contain no-repeat;opacity:.38}
+.tools .t-meta::before{background-image:url(logo-meta.png)}
+.tools .t-google::before{background-image:url(logo-google-ads.png)}
+.tools .t-instagram::before{background-image:url(logo-instagram.png)}
+.tools .t-whatsapp::before{background-image:url(logo-whatsapp.png)}
+@media (max-width:480px){.tools .tool{width:calc(50% - 10px);min-width:132px}.tools .tl{width:100%;text-align:center;margin:0}}
